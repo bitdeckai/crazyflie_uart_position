@@ -1,0 +1,6 @@
+/msys64/
+/archive/
+/output/
+/github/crazyflie-release_ota_file/
+__pycache__/
+*.pyc

@@ -1,0 +1,7 @@
+[submodule "crazyflie-firmware"]
+	path = crazyflie-firmware
+	url = https://github.com/bitdeckai/crazyflie-firmware.git
+	branch = crazyflie-uart-position
+[submodule "github/crazyflie-release"]
+	path = github/crazyflie-release
+	url = https://github.com/bitcraze/crazyflie-release.git
