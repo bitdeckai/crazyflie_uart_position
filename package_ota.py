@@ -1,4 +1,22 @@
-"""Package a local Crazyflie application using the official release template."""
+r"""Package an already-built STM32 application for CFclient OTA.
+
+Run from the project root. The normal build already calls this script:
+
+  .\build.bat bolt    Build and package Bolt
+  .\build.bat all     Build and package cf2, cf21bl, then bolt
+
+To repackage without compiling, use only the model matching the current
+crazyflie-firmware\build\.config (bolt after a successful all build):
+
+  python .\package_ota.py bolt
+  python .\package_ota.py cf2
+  python .\package_ota.py cf21bl
+
+Requires the github\crazyflie-release template and an existing output folder.
+For bolt, reads crazyflie-firmware\build\bolt.bin and replaces output\bolt.bin
+and output\bolt.zip. Select the ZIP in CFclient under Firmware source > From file.
+The ZIP contains only the STM32 application and manifest, not the bootloader.
+"""
 
 import argparse
 import hashlib
@@ -56,6 +74,6 @@ def package(platform: str) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("platform", choices=PLATFORMS)
     package(parser.parse_args().platform)

@@ -1,4 +1,20 @@
-"""Flash a Crazyflie STM32F405 application over SWD, preserving sector 0."""
+r"""Flash a Crazyflie STM32F405 application over SWD at 0x08004000.
+
+Run from the project root with Python 3. Use cf2, cf21bl or bolt.
+flash.bat forwards the same arguments to this script.
+
+  .\build.bat bolt                          Build output\bolt.bin
+  python .\flash.py stlink bolt --dry-run   Check the BIN without hardware
+  python .\flash.py jlink bolt --dry-run    Preview J-Link commands offline
+
+For a real write, connect only the matching board with a 16 KiB bootloader.
+Remove propellers and disconnect motor power. Type the model when prompted.
+
+  python .\flash.py stlink bolt   Requires STM32_Programmer_CLI.exe on PATH
+  python .\flash.py jlink bolt    Requires JLink.exe on PATH
+
+The script verifies the application and compares sector 0 before and after.
+"""
 
 import argparse
 import shutil
@@ -13,7 +29,7 @@ BOOT_SIZE = APP_START - BOOT_START
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("probe", choices=("stlink", "jlink"))
     parser.add_argument("platform", choices=PLATFORMS)
     parser.add_argument("--dry-run", action="store_true", help="Check BIN without accessing hardware")
