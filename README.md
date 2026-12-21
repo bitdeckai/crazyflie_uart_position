@@ -43,6 +43,19 @@ cd crazyflie_uart_position
 
 [build.bat](./build.bat) 调用 [package_ota.py](./package_ota.py)。例如 Bolt 输出 `output\bolt.bin` 和 `output\bolt.zip`。在 CFclient 的 **Firmware source → From file** 选择对应机型的 ZIP。包内只有 STM32 应用和清单，不包含无线固件、引导程序或扩展板固件。
 
+### 无线 OTA（Crazyradio）
+
+[ota.bat](./ota.bat) 调用 [ota.py](./ota.py)，使用已有的 `output` 同名 ZIP 和 BIN，不会重新编译。实际刷写需要 CFclient 提供的 `cfloader` 在 PATH 中（可用 `python -m pip install cfclient` 安装）。
+
+```powershell
+.\ota.bat cf2 --dry-run   # 离线检查，不连接飞行器
+.\ota.bat cf2             # 也可用 python .\ota.py cf2
+```
+
+刷写前退出 CFclient 释放 Crazyradio，拆桨、断开电机动力电源，保持飞控供电。只让目标飞行器进入冷启动 Bootloader 模式。脚本不能自动确认实际机型，请核对后输入 `cf2`、`cf21bl` 或 `bolt` 确认。刷写期间不要断电，结束后检查是否正常重启。若连接超时，重新进入 Bootloader 模式再试。
+
+### 有线 SWD
+
 有线烧录使用 [flash.bat](./flash.bat) 和 [flash.py](./flash.py)。将 STM32CubeProgrammer 的 `STM32_Programmer_CLI.exe` 或 SEGGER 的 `JLink.exe` 加入 PATH。先离线检查：
 
 ```powershell
