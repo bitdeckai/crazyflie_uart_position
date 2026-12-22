@@ -1,4 +1,4 @@
-r"""Flash a local STM32 OTA package via Crazyradio in cold boot mode.
+r"""Flash STM32 applications (cold boot) or Lighthouse V7 (warm boot) via Crazyradio.
 
 PowerShell examples from the project root (replace cf2 with your model):
   .\build.bat cf2                  Build and package firmware
@@ -9,12 +9,18 @@ Put only the target in bootloader mode. Run one command and confirm the model:
   python .\ota.py cf2              Crazyflie 2.0 / 2.1
   python .\ota.py cf21bl           Crazyflie 2.1 Brushless
   python .\ota.py bolt             Crazyflie Bolt
+
+Lighthouse only: start the Crazyflie normally with the deck attached.
+  python .\ota.py lighthouse --dry-run
+  python .\ota.py lighthouse --uri radio://0/80/2M/E7E7E7E7E7
 """
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
+import zlib
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -22,48 +28,81 @@ from zipfile import BadZipFile, ZipFile
 
 from package_ota import OUTPUT, PLATFORMS, check_application
 
+DEFAULT_URI = "radio://0/80/2M/E7E7E7E7E7"
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("platform", choices=PLATFORMS)
+    parser.add_argument("platform", choices=(*PLATFORMS, "lighthouse"))
+    parser.add_argument("--uri", help=f"Lighthouse radio URI (default: {DEFAULT_URI})")
     parser.add_argument("--dry-run", action="store_true", help="Check ZIP without accessing hardware")
     args = parser.parse_args()
-    source = OUTPUT / f"{args.platform}.zip"
+    lighthouse = args.platform == "lighthouse"
+    if lighthouse:
+        uri = args.uri if args.uri is not None else DEFAULT_URI
+        if not re.fullmatch(r"radio://[0-9]+/(?:[0-9]{1,2}|1[01][0-9]|12[0-5])/(?:250K|1M|2M)/[0-9a-fA-F]{10}", uri):
+            parser.error(f"Expected a full radio URI, e.g. {DEFAULT_URI}")
+        source = OUTPUT / "lighthouse-v7-only.zip"
+        boot = ["--warm-boot", uri]
+        target = "deck-bcLighthouse4-fw"
+    else:
+        if args.uri is not None:
+            parser.error("--uri is only supported for lighthouse.")
+        source = OUTPUT / f"{args.platform}.zip"
+        boot = ["--cold-boot"]
+        target = "stm32-fw"
     try:
         package = source.read_bytes()
         with ZipFile(BytesIO(package)) as archive:
             manifest = json.loads(archive.read("manifest.json"))
-            if manifest["fw_platform"] != args.platform or len(manifest["files"]) != 1:
+            platform = "cf2" if lighthouse else args.platform
+            if manifest["fw_platform"] != platform or not isinstance(manifest["files"], dict) or len(manifest["files"]) != 1:
                 parser.error("Expected a single firmware image for the selected model.")
             name, entry = next(iter(manifest["files"].items()))
-            if (entry["platform"], entry["target"], entry["type"]) != ("cf2", "stm32", "fw"):
-                parser.error("Only STM32 application firmware is supported.")
-            data = archive.read(name)
-            check_application(data)
-            if data != source.with_suffix(".bin").read_bytes():
-                parser.error("ZIP and BIN differ. Rebuild before flashing.")
+            image = (entry["platform"], entry["target"], entry["type"])
+            if lighthouse:
+                if (image != ("deck", "bcLighthouse4", "fw") or name != "lighthouse.bin"
+                        or sorted(archive.namelist()) != ["lighthouse.bin", "manifest.json"]):
+                    parser.error("Expected a Lighthouse-only package for bcLighthouse4.")
+                data = archive.read(name)
+                if len(data) != 104092 or zlib.crc32(data) != 0x563A0D3E:
+                    parser.error("Expected Lighthouse V7: 104092 bytes, CRC32 563A0D3E.")
+            else:
+                if image != ("cf2", "stm32", "fw"):
+                    parser.error("Only STM32 application firmware is supported.")
+                data = archive.read(name)
+                check_application(data)
+                if data != source.with_suffix(".bin").read_bytes():
+                    parser.error("ZIP and BIN differ. Rebuild before flashing.")
     except (OSError, BadZipFile, KeyError, ValueError, TypeError) as error:
-        parser.error(f"Cannot validate {source}: {error}. Run build.bat {args.platform}.")
+        hint = "Restore the Lighthouse-only V7 ZIP." if lighthouse else f"Run build.bat {args.platform}."
+        parser.error(f"Cannot validate {source}: {error}. {hint}")
 
     print(f"Checked {source}: {name} ({len(data)} bytes)")
     if args.dry_run:
-        print(f'cfloader --cold-boot flash "{source}" stm32-fw')
+        print(f'cfloader {" ".join(boot)} flash "{source}" {target}')
         return
     loader = shutil.which("cfloader")
     if not loader:
         parser.error("cfloader not found. Install cfclient and add its Scripts directory to PATH.")
     print("Close CFclient, remove propellers and disconnect motor power.")
-    print("Put only the matching aircraft in bootloader mode. The radio cannot confirm the model.")
+    if lighthouse:
+        print(f"Lighthouse V7 only at {uri}. Verify the URI and start normally, NOT in cold boot mode.")
+    else:
+        print("Put only the matching aircraft in bootloader mode. The radio cannot confirm the model.")
     if input(f"Type {args.platform} to flash: ").strip() != args.platform:
         raise SystemExit("Cancelled. Nothing written.")
     with TemporaryDirectory() as tmp:
         # Flash the exact bytes checked before confirmation, even if a build runs meanwhile.
         snapshot = Path(tmp) / source.name
         snapshot.write_bytes(package)
-        result = subprocess.run([loader, "--cold-boot", "flash", str(snapshot), "stm32-fw"])
+        result = subprocess.run([loader, *boot, "flash", str(snapshot), target])
     if result.returncode:
         raise SystemExit(f"OTA failed (cfloader exit code {result.returncode}). Check Crazyradio and bootloader mode.")
-    print("cfloader finished. Check that the aircraft restarted in firmware mode.")
+    if lighthouse:
+        print("cfloader finished. Check for skipped decks and verify in CFclient: LHFL: Bitstream CRC32: 563A0D3E [PASS]")
+    else:
+        print("cfloader finished. Check that the aircraft restarted in firmware mode.")
 
 
 if __name__ == "__main__":

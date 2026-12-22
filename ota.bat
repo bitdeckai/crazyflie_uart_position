@@ -8,5 +8,10 @@ rem Put only the target in bootloader mode. Run one command and confirm the mode
 rem   .\ota.bat cf2             Crazyflie 2.0 / 2.1
 rem   .\ota.bat cf21bl          Crazyflie 2.1 Brushless
 rem   .\ota.bat bolt            Crazyflie Bolt
+rem
+rem Lighthouse V7 only: normal power-on, not cold boot. Verify the radio URI.
+rem   .\ota.bat lighthouse --dry-run
+rem   .\ota.bat lighthouse
+rem   .\ota.bat lighthouse --uri radio://0/80/2M/E7E7E7E701
 python -B "%~dp0ota.py" %*
 exit /b %errorlevel%

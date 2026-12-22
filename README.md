@@ -65,6 +65,18 @@ cd crazyflie_uart_position
 
 刷写前退出 CFclient 释放 Crazyradio，拆桨、断开电机动力电源，保持飞控供电。只让目标飞行器进入冷启动 Bootloader 模式。脚本不能自动确认实际机型，请核对后输入 `cf2`、`cf21bl` 或 `bolt` 确认。刷写期间不要断电，结束后检查是否正常重启。若连接超时，重新进入 Bootloader 模式再试。
 
+### Lighthouse V7 扩展板 OTA（Warm boot）
+
+仅使用 `output\cf2-lighthouse-only.zip`，校验唯一目标 `bcLighthouse4`、位流大小 104092 字节及 CRC32 `563A0D3E`。此包独立于 STM32 编译产物，不可用完整固件包替代。
+
+```powershell
+.\ota.bat lighthouse --dry-run
+.\ota.bat lighthouse                                  # 默认 radio://0/80/2M/E7E7E7E7E7
+.\ota.bat lighthouse --uri radio://0/80/2M/E7E7E7E701  # 非默认地址示例
+```
+
+安装好扩展板，拆桨、断开电机动力电源，飞控**正常开机**，不要手动进入冷启动 Bootloader。退出 CFclient，确认显示的 URI 与目标一致后输入 `lighthouse`。升级期间保持供电。工具可能跳过未检测到的扩展板，完成后重新连接 CFclient，确认 Console 显示 `LHFL: Bitstream CRC32: 563A0D3E [PASS]`。
+
 ### 有线 SWD
 
 有线烧录使用 [flash.bat](./flash.bat) 和 [flash.py](./flash.py)。将 STM32CubeProgrammer 的 `STM32_Programmer_CLI.exe` 或 SEGGER 的 `JLink.exe` 加入 PATH。先离线检查：
