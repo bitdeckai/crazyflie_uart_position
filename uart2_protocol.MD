@@ -11,7 +11,7 @@ PC ← Crazyradio ← 转发回执 ───────────┘
 
 - 发送端：[uart.c](./crazyflie-firmware/examples/app_uart/src/uart.c)
 - 接收端：[uart_readout.py](./crazyflie-firmware/examples/app_uart/uart_readout.py)
-- 集群发送：[swarm_goto.py](./crazyflie-firmware/examples/app_uart/swarm_goto.py)
+- 集群发送：[swarm_goto.py](../bolt_py/swarm_goto.py)
 - ESP32-S3：[main.py](./crazyflie-firmware/examples/app_uart/micropython/main.py) 和 [uart2_protocol.py](./crazyflie-firmware/examples/app_uart/micropython/uart2_protocol.py)
 
 使用方法:
@@ -163,7 +163,7 @@ python .\crazyflie-firmware\examples\app_uart\uart_readout.py COM13 --csv > flig
 
 ```powershell
 python -m pip install cflib
-python .\crazyflie-firmware\examples\app_uart\swarm_goto.py `
+python ..\bolt_py\swarm_goto.py `
   --target radio://0/80/2M/E7E7E7E701 0.4 0 0 0 `
   --target radio://0/80/2M/E7E7E7E702 0 -0.4 0 1.57 `
   --duration 2 --relative --dry-run

@@ -2,7 +2,7 @@
 
 在 Windows 下编译 Crazyflie 固件，生成 STM32 应用 BIN 和 OTA ZIP。三种机型均通过 [app_uart](./crazyflie-firmware/examples/app_uart/readme.md) 从 UART2 单向输出遥测，不切换 Crazyradio 的 CRTP 链路。
 
-仅支持 [UART2 v2 协议](./uart2_protocol.MD)，需同步更新固件和接收脚本。[集群发送脚本](./crazyflie-firmware/examples/app_uart/swarm_goto.py) 通过 Crazyradio App Channel 下发目标点，飞控仅转发到 UART2。[ESP32-S3 MicroPython 示例](./crazyflie-firmware/examples/app_uart/micropython/main.py) 解析遥测和目标，不控制电机。接线、双车命令及回执说明见协议第 7 节。
+仅支持 [UART2 v2 协议](./uart2_protocol.MD)，需同步更新固件和接收脚本。[集群发送脚本](../bolt_py/swarm_goto.py) 通过 Crazyradio App Channel 下发目标点，飞控仅转发到 UART2。[ESP32-S3 MicroPython 示例](./crazyflie-firmware/examples/app_uart/micropython/main.py) 解析遥测和目标，不控制电机。接线、双车命令及回执说明见协议第 7 节。
 
 升级后将 TX2 接 3.3 V USB 转串口的 RX，连接 GND，不接电源线。拆桨台架验证，按实际端口运行：
 
