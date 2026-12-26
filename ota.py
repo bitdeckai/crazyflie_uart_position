@@ -13,6 +13,143 @@ Put only the target in bootloader mode. Run one command and confirm the model:
 Lighthouse only: start the Crazyflie normally with the deck attached.
   python .\ota.py lighthouse --dry-run
   python .\ota.py lighthouse --uri radio://0/80/2M/E7E7E7E7E7
+
+
+Example usage:
+（1）python .\ota.py bolt
+    PS E:\4_RobotSTEM\rosmo\code\crazyflie_uart_position> python .\ota.py bolt
+    Checked E:\4_RobotSTEM\rosmo\code\crazyflie_uart_position\output\bolt.zip: bolt-local-47b49de4897d.bin (299792 bytes)
+    Close CFclient, remove propellers and disconnect motor power.
+    Put only the matching aircraft in bootloader mode. The radio cannot confirm the model.
+    Type bolt to flash: bolt
+    Restart the Crazyflie you want to bootload in the next
+    10 seconds ...
+    Found manifest version: 2
+    nRF51 has: sd-s110 and requires None and upgrade provides None. Current bootloader version is [None] and upgrade provides [None]
+    No need to flash nRF soft device
+    Flashing 1 of 1 to stm32 (fw): 299791 bytes (293 pages) ..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10..........10...3
+
+    cfloader finished. Check that the aircraft restarted in firmware mode.
+    PS E:\4_RobotSTEM\rosmo\code\crazyflie_uart_position> 
+
+（2）python .\ota.py lighthouse
+    PS E:\4_RobotSTEM\rosmo\code\crazyflie_uart_position> python .\ota.py lighthouse
+    Checked E:\4_RobotSTEM\rosmo\code\crazyflie_uart_position\output\lighthouse-v7-only.zip: lighthouse.bin (104092 bytes)
+    Close CFclient, remove propellers and disconnect motor power.
+    Lighthouse V7 only at radio://0/80/2M/E7E7E7E7E7. Verify the URI and start normally, NOT in cold boot mode.
+    Type lighthouse to flash: lighthouse 
+    Reset to bootloader mode ...
+    Found manifest version: 2
+    nRF51 has: sd-s110 and requires None and upgrade provides None. Current bootloader version is [None] and upgrade provides [None]
+    No need to flash nRF soft device
+    Could not save cache, no writable directory
+    Could not save cache, no writable directory
+    | 0% Writing to bcLighthouse4 deck memory
+    / 1% Writing to bcLighthouse4 deck memory
+    - 2% Writing to bcLighthouse4 deck memory
+    \ 3% Writing to bcLighthouse4 deck memory
+    | 4% Writing to bcLighthouse4 deck memory
+    / 5% Writing to bcLighthouse4 deck memory
+    - 6% Writing to bcLighthouse4 deck memory
+    \ 7% Writing to bcLighthouse4 deck memory
+    | 8% Writing to bcLighthouse4 deck memory
+    / 9% Writing to bcLighthouse4 deck memory
+    - 10% Writing to bcLighthouse4 deck memory
+    \ 11% Writing to bcLighthouse4 deck memory
+    | 12% Writing to bcLighthouse4 deck memory
+    / 13% Writing to bcLighthouse4 deck memory
+    - 14% Writing to bcLighthouse4 deck memory
+    \ 15% Writing to bcLighthouse4 deck memory
+    | 16% Writing to bcLighthouse4 deck memory
+    / 17% Writing to bcLighthouse4 deck memory
+    - 18% Writing to bcLighthouse4 deck memory
+    \ 19% Writing to bcLighthouse4 deck memory
+    | 20% Writing to bcLighthouse4 deck memory
+    / 21% Writing to bcLighthouse4 deck memory
+    - 22% Writing to bcLighthouse4 deck memory
+    \ 23% Writing to bcLighthouse4 deck memory
+    | 24% Writing to bcLighthouse4 deck memory
+    / 25% Writing to bcLighthouse4 deck memory
+    - 26% Writing to bcLighthouse4 deck memory
+    \ 27% Writing to bcLighthouse4 deck memory
+    | 28% Writing to bcLighthouse4 deck memory
+    / 29% Writing to bcLighthouse4 deck memory
+    - 30% Writing to bcLighthouse4 deck memory
+    \ 31% Writing to bcLighthouse4 deck memory
+    | 32% Writing to bcLighthouse4 deck memory
+    / 33% Writing to bcLighthouse4 deck memory
+    - 34% Writing to bcLighthouse4 deck memory
+    \ 35% Writing to bcLighthouse4 deck memory
+    | 36% Writing to bcLighthouse4 deck memory
+    / 37% Writing to bcLighthouse4 deck memory
+    - 38% Writing to bcLighthouse4 deck memory
+    \ 39% Writing to bcLighthouse4 deck memory
+    | 40% Writing to bcLighthouse4 deck memory
+    / 41% Writing to bcLighthouse4 deck memory
+    - 42% Writing to bcLighthouse4 deck memory
+    \ 43% Writing to bcLighthouse4 deck memory
+    | 44% Writing to bcLighthouse4 deck memory
+    / 45% Writing to bcLighthouse4 deck memory
+    - 46% Writing to bcLighthouse4 deck memory
+    \ 47% Writing to bcLighthouse4 deck memory
+    | 48% Writing to bcLighthouse4 deck memory
+    / 49% Writing to bcLighthouse4 deck memory
+    - 50% Writing to bcLighthouse4 deck memory
+    \ 51% Writing to bcLighthouse4 deck memory
+    | 52% Writing to bcLighthouse4 deck memory
+    / 53% Writing to bcLighthouse4 deck memory
+    - 54% Writing to bcLighthouse4 deck memory
+    \ 55% Writing to bcLighthouse4 deck memory
+    | 56% Writing to bcLighthouse4 deck memory
+    / 57% Writing to bcLighthouse4 deck memory
+    - 58% Writing to bcLighthouse4 deck memory
+    \ 59% Writing to bcLighthouse4 deck memory
+    | 60% Writing to bcLighthouse4 deck memory
+    / 61% Writing to bcLighthouse4 deck memory
+    - 62% Writing to bcLighthouse4 deck memory
+    \ 63% Writing to bcLighthouse4 deck memory
+    | 64% Writing to bcLighthouse4 deck memory
+    / 65% Writing to bcLighthouse4 deck memory
+    - 66% Writing to bcLighthouse4 deck memory
+    \ 67% Writing to bcLighthouse4 deck memory
+    | 68% Writing to bcLighthouse4 deck memory
+    / 69% Writing to bcLighthouse4 deck memory
+    - 70% Writing to bcLighthouse4 deck memory
+    \ 71% Writing to bcLighthouse4 deck memory
+    | 72% Writing to bcLighthouse4 deck memory
+    / 73% Writing to bcLighthouse4 deck memory
+    - 74% Writing to bcLighthouse4 deck memory
+    \ 75% Writing to bcLighthouse4 deck memory
+    | 76% Writing to bcLighthouse4 deck memory
+    / 77% Writing to bcLighthouse4 deck memory
+    - 78% Writing to bcLighthouse4 deck memory
+    \ 79% Writing to bcLighthouse4 deck memory
+    | 80% Writing to bcLighthouse4 deck memory
+    / 81% Writing to bcLighthouse4 deck memory
+    - 82% Writing to bcLighthouse4 deck memory
+    \ 83% Writing to bcLighthouse4 deck memory
+    | 84% Writing to bcLighthouse4 deck memory
+    / 85% Writing to bcLighthouse4 deck memory
+    - 86% Writing to bcLighthouse4 deck memory
+    \ 87% Writing to bcLighthouse4 deck memory
+    | 88% Writing to bcLighthouse4 deck memory
+    / 89% Writing to bcLighthouse4 deck memory
+    - 90% Writing to bcLighthouse4 deck memory
+    \ 91% Writing to bcLighthouse4 deck memory
+    | 92% Writing to bcLighthouse4 deck memory
+    / 93% Writing to bcLighthouse4 deck memory
+    - 94% Writing to bcLighthouse4 deck memory
+    \ 95% Writing to bcLighthouse4 deck memory
+    | 96% Writing to bcLighthouse4 deck memory
+    / 97% Writing to bcLighthouse4 deck memory
+    - 98% Writing to bcLighthouse4 deck memory
+    \ 99% Writing to bcLighthouse4 deck memory
+    | 100% Writing to bcLighthouse4 deck memory
+    Could not save cache, no writable directory
+    Could not save cache, no writable directory
+
+    cfloader finished. Check for skipped decks and verify in CFclient: LHFL: Bitstream CRC32: 563A0D3E [PASS]
+    PS E:\4_RobotSTEM\rosmo\code\crazyflie_uart_position> 
 """
 
 import argparse
